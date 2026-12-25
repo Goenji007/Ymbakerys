@@ -1,20 +1,36 @@
-# YM Bakery's - Website Redesign
+# YM Bakery's — Sitio web
 
-Premium website redesign for YM Bakery's, a gourmet artisanal bakery.
+Sitio de una página para **YM Bakery's**, repostería artesanal por encargo en
+Cotuí, República Dominicana.
 
-## Project Structure
-The project is organized in a clean and optimal professional structure:
-- `/assets/img/`: Contains all optimized brand and product images.
-- `/assets/css/`: Legacy styles and custom CSS definitions.
-- `Index.html`: The main entry point using a modern Tailwind CSS architecture with dark mode support.
-- `README.md`: This file.
+## Estructura
 
-## Features
-- **Modern UI/UX**: Clean, readable, and premium aesthetic based on professional bakery standards.
-- **Dark Mode**: Fully implemented theme switching for accessibility and style.
-- **Responsive Branding**: Optimized for all devices from mobile to large screens.
-- **Direct WhatsApp Integration**: Fast and easy ordering process.
+- `index.html` — página principal (HTML y CSS en un solo archivo, sin JavaScript).
+- `assets/img/` — logo, favicon y fotos de productos usadas por la página.
 
-## How to Run locally
-1. Use a local server (e.g., `npx http-server -p 8080`).
-2. Open `http://localhost:8080` in your browser.
+## Características
+
+- Diseño responsive con modo oscuro según la preferencia del sistema
+  (`prefers-color-scheme`) y respeto a `prefers-reduced-motion`.
+- Pedidos por WhatsApp con mensajes prellenados por producto
+  (`wa.me/18298352169`), además de teléfono, Instagram
+  ([@ym_bakerys](https://www.instagram.com/ym_bakerys)) y enlace de ubicación.
+- Menú con precios en pesos dominicanos (RD$). **Verificar los precios antes
+  de publicar cambios**: la lista proviene de la versión anterior del sitio.
+- SEO básico: meta descripción, Open Graph/Twitter Card y datos estructurados
+  `Bakery` (schema.org).
+- Imágenes locales con carga diferida (`loading="lazy"`) fuera de la portada.
+
+## Ejecutar localmente
+
+```bash
+python3 -m http.server 8080
+```
+
+Luego abre `http://localhost:8080` en el navegador.
+
+## Contacto del negocio
+
+- WhatsApp / teléfono: 829-835-2169
+- Ubicación: Pueblo Nuevo, C/Jesús María Peña, Cotuí, Rep. Dominicana
+- Atención: lunes a sábado por pedidos; domingo abierto
