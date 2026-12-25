@@ -154,11 +154,13 @@
     var dateInput=document.getElementById('cartDate');dateInput.min=new Date().toISOString().split('T')[0];
     document.getElementById('sendCart').addEventListener('click',function(){
       var t=totals();if(!t.count){return;}
-      var lines=["Hola YM Bakery's, quiero hacer un pedido:",''];
-      Object.keys(cart).forEach(function(name){lines.push('• '+cart[name]+' × '+name+' — '+money(catalog[name]*cart[name]));});
-      lines.push('','Total estimado: '+money(t.total));
-      if(dateInput.value){lines.push('Fecha: '+dateInput.value);}
-      var note=document.getElementById('cartNote').value.trim();if(note){lines.push('Nota: '+note);}
+      var sep='━━━━━━━━━━━━━━━━━━';
+      var lines=['🧁 *YM BAKERY\'S*','_Nuevo pedido desde la página web_',sep,'','📋 *Detalle del pedido*'];
+      Object.keys(cart).forEach(function(name){lines.push('• *'+cart[name]+' ×* '+name+' — '+money(catalog[name]*cart[name]));});
+      lines.push('',sep,'💰 *Total estimado: '+money(t.total)+'*','_No incluye entrega; se confirma al responder._');
+      if(dateInput.value){var d=new Date(dateInput.value+'T12:00:00');var fecha=d.toLocaleDateString('es-DO',{weekday:'long',day:'numeric',month:'long',year:'numeric'});lines.push('','📅 *Fecha:* '+fecha.charAt(0).toUpperCase()+fecha.slice(1));}
+      var note=document.getElementById('cartNote').value.trim();if(note){lines.push('📝 *Nota:* '+note);}
+      lines.push('','¡Gracias! Quedo atento/a a la confirmación. 🙌');
       window.open('https://wa.me/18298352169?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
     });
     render();
